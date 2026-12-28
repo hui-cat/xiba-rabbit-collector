@@ -1,0 +1,8 @@
+node_modules/
+.npm-cache/
+.dev.vars
+.wrangler/
+.DS_Store
+*.log
+coverage/
+repo.zip

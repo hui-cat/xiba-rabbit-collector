@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>西八兔子图库</title>
+  <link rel="stylesheet" href="/assets/base.css">
+  <link rel="stylesheet" href="/gallery/gallery.css">
+  <script src="/gallery/app.js" type="module"></script>
+</head>
+<body class="gallery-page">
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">兔</span>西八兔子 <small>公开图库</small></a>
+      <nav class="nav" aria-label="导航">
+        <a href="/">首页</a>
+        <a href="/admin/">管理后台</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="gallery-hero">
+      <div>
+        <p class="eyebrow">SCAN · LAUGH · REPEAT</p>
+        <h1>今天也在发疯的<span>兔子</span></h1>
+        <p class="lead">群友发过的每一只西八兔子，都被安静地收在这里。点一张，看看它的标签和出处描述。</p>
+      </div>
+      <div class="gallery-stat" aria-live="polite">
+        <span class="stat-number" id="total-count">—</span>
+        <span class="stat-label">只西八兔子已通过审核</span>
+      </div>
+    </section>
+
+    <form class="search-bar" id="search-form" role="search">
+      <label class="field">
+        <span class="visually-hidden">搜索标签或描述</span>
+        <input id="search-input" type="search" name="q" maxlength="60" placeholder="搜索标签或描述，例如：无语、暴躁、阴阳怪气" autocomplete="off">
+      </label>
+      <button class="btn btn-dark" type="submit">搜一下</button>
+      <button class="btn" id="clear-search" type="button" hidden>清空</button>
+    </form>
+
+    <div class="gallery-status" id="gallery-status" role="status" aria-live="polite">正在翻找兔子……</div>
+    <section class="sticker-grid" id="sticker-grid" aria-label="西八兔子表情包列表"></section>
+
+    <div class="empty-state" id="empty-state" hidden>
+      <div class="empty-face" aria-hidden="true">(；´д｀)ゞ</div>
+      <h2 id="empty-title">一只西八兔子都没有</h2>
+      <p id="empty-text">先去群里发几张西八兔子，或者到管理后台投稿一张。</p>
+    </div>
+
+    <nav class="pagination" id="pagination" aria-label="图库分页" hidden>
+      <button class="btn btn-small" id="prev-page" type="button">← 上一页</button>
+      <span id="page-label">1 / 1</span>
+      <button class="btn btn-small" id="next-page" type="button">下一页 →</button>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">只展示已通过审核的内容 · 不记录发送者身份</div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="表情包大图">
+    <div class="lightbox-inner">
+      <button class="lightbox-close btn btn-small" id="lightbox-close" type="button" aria-label="关闭大图">关闭</button>
+      <div class="lightbox-image-wrap">
+        <img id="lightbox-image" alt="">
+      </div>
+      <div class="lightbox-meta">
+        <div class="chips" id="lightbox-tags"></div>
+        <p id="lightbox-description"></p>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

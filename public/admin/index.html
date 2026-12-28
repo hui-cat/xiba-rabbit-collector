@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>西八兔子 · 审核后台</title>
+  <link rel="stylesheet" href="/assets/base.css">
+  <link rel="stylesheet" href="/admin/admin.css">
+  <script src="/admin/admin.js" type="module"></script>
+</head>
+<body class="admin-page">
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">兔</span>西八兔子 <small>审核后台</small></a>
+      <nav class="nav" aria-label="导航">
+        <a href="/gallery/" target="_blank" rel="noopener">公开图库 ↗</a>
+        <a href="/">首页</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="admin-hero">
+      <div>
+        <p class="eyebrow">REVIEW · TAG · APPROVE</p>
+        <h1>把真正<span>西八</span>的兔子放出来</h1>
+        <p class="lead">模型会先做 OCR 和兔子主体判断；拿不准的图会进入待审核。只有通过审核的图片才会出现在公开图库和群命令里。</p>
+      </div>
+    </section>
+
+    <section class="panel login-panel" id="login-panel">
+      <h2>先亮明身份</h2>
+      <p>输入部署时设置的 <code>ADMIN_TOKEN</code>。令牌只保存在当前标签页的 sessionStorage，不会写进网页源码。</p>
+      <form id="login-form" class="login-form">
+        <label class="field">
+          <span class="visually-hidden">管理员令牌</span>
+          <input id="token-input" type="password" autocomplete="off" spellcheck="false" placeholder="ADMIN_TOKEN" required>
+        </label>
+        <button class="btn btn-primary" type="submit">进入后台</button>
+      </form>
+      <p class="notice error" id="login-error" hidden></p>
+    </section>
+
+    <section id="dashboard" hidden>
+      <div class="admin-topline">
+        <div class="admin-topline-actions">
+          <button class="btn btn-small" id="refresh-list" type="button">刷新列表</button>
+          <button class="btn btn-small btn-danger" id="logout" type="button">退出</button>
+        </div>
+        <p class="admin-tip">管理令牌仅保存在当前标签页；关闭标签页后需重新输入。</p>
+      </div>
+
+      <div class="admin-tools">
+        <form class="ingest-form" id="ingest-form">
+          <label class="tool-label" for="ingest-url">从网络投稿一张图片</label>
+          <div class="tool-row">
+            <label class="field">
+              <span class="visually-hidden">图片 URL</span>
+              <input id="ingest-url" type="url" inputmode="url" placeholder="https://example.com/xiba-rabbit.png" autocomplete="off" required>
+            </label>
+            <button class="btn btn-accent" type="submit">识别并投稿</button>
+          </div>
+          <p class="tool-hint">只允许公网上的 PNG / JPG / GIF / WebP，单张不超过 5MB；不会抓取网页或自动爬站。</p>
+        </form>
+        <div class="qr-tool">
+          <span class="tool-label">群命令“查看西八”</span>
+          <button class="btn" id="refresh-qr" type="button">刷新图库二维码缓存</button>
+          <p class="tool-hint">QQ 官方群消息不允许直接发 URL，命令回复的是二维码图片。首次查看时也会自动生成并缓存。</p>
+        </div>
+      </div>
+
+      <p class="notice admin-message" id="admin-message" role="status" aria-live="polite" hidden></p>
+
+      <div class="tabs" id="status-tabs" role="tablist" aria-label="按审核状态筛选">
+        <button class="tab is-active" type="button" data-status="pending" role="tab" aria-selected="true">待审核 <span id="count-pending">0</span></button>
+        <button class="tab" type="button" data-status="approved" role="tab" aria-selected="false">已通过 <span id="count-approved">0</span></button>
+        <button class="tab" type="button" data-status="rejected" role="tab" aria-selected="false">已拒绝 <span id="count-rejected">0</span></button>
+        <button class="tab" type="button" data-status="processing" role="tab" aria-selected="false">处理中 <span id="count-processing">0</span></button>
+        <button class="tab" type="button" data-status="" role="tab" aria-selected="false">全部 <span id="count-all">0</span></button>
+      </div>
+
+      <form class="search-bar admin-search" id="admin-search-form" role="search">
+        <label class="field">
+          <span class="visually-hidden">搜索标签、描述或 OCR</span>
+          <input id="admin-search-input" type="search" maxlength="60" placeholder="按标签、描述或 OCR 文本搜索" autocomplete="off">
+        </label>
+        <button class="btn btn-dark" type="submit">搜索</button>
+      </form>
+
+      <div class="admin-status" id="admin-status" role="status" aria-live="polite">正在读取审核队列……</div>
+      <section class="admin-grid" id="admin-grid" aria-label="审核队列"></section>
+      <div class="empty-state" id="admin-empty" hidden>
+        <div class="empty-face" aria-hidden="true">（￣︶￣）</div>
+        <h2>这里暂时很安静</h2>
+        <p>当前筛选条件下没有图片。</p>
+      </div>
+      <nav class="pagination" id="admin-pagination" aria-label="分页" hidden>
+        <button class="btn btn-small" id="admin-prev" type="button">← 上一页</button>
+        <span id="admin-page-label">1 / 1</span>
+        <button class="btn btn-small" id="admin-next" type="button">下一页 →</button>
+      </nav>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">管理后台不会展示发送者 QQ 号、群号或昵称</div>
+  </footer>
+
+  <dialog class="lightbox" id="admin-lightbox" aria-label="表情包大图">
+    <div class="admin-lightbox-inner">
+      <button class="btn btn-small lightbox-close" id="admin-lightbox-close" type="button" aria-label="关闭大图">关闭</button>
+      <img id="admin-lightbox-image" alt="">
+      <div class="lightbox-meta">
+        <div class="chips" id="admin-lightbox-tags"></div>
+        <p id="admin-lightbox-description"></p>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

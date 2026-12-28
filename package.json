@@ -1,0 +1,25 @@
+{
+  "name": "xiba-rabbit-collector",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "西八兔子 QQ 表情包收集、打标与今日/随机展示机器人（Cloudflare Pages Functions）",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test --test-isolation=none test/api.test.js test/blob-store.test.js test/classify.test.js test/commands.test.js test/events.test.js test/images.test.js test/qq-crypto.test.js test/store.test.js test/webhook.test.js",
+    "check": "npm test && node scripts/check-syntax.mjs",
+    "dev": "wrangler pages dev public",
+    "deploy": "wrangler pages deploy public",
+    "db:migrate:local": "wrangler d1 migrations apply xiba-rabbit-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply xiba-rabbit-db --remote"
+  },
+  "dependencies": {
+    "@noble/curves": "1.9.7"
+  },
+  "devDependencies": {
+    "wrangler": "4.177.0"
+  }
+}

@@ -1,0 +1,25 @@
+QQ_APP_ID=你的机器人AppID
+QQ_APP_SECRET=你的机器人AppSecret
+ADMIN_TOKEN=请生成一个足够长的随机字符串
+
+# 可选。默认使用请求域名。
+# PUBLIC_BASE_URL=https://xiba-rabbit-collector.pages.dev
+
+# 可选。默认每个开启全量群消息的群都会自动收录。
+# AUTO_COLLECT=true
+# COLLECT_GROUP_ALLOWLIST=群openid1,群openid2
+
+# 可选。设为 false 后，所有图片都必须先在管理后台人工通过才会出现。
+# AUTO_APPROVE=true
+
+# 可选。默认使用 Workers AI 的 Qwen 3.8 27B 视觉模型。
+# VISION_PROVIDER=workers-ai
+# VISION_MODEL=@cf/qwen/qwen3.8-27b
+
+# 可选。如果配置了 OCR.space key，会额外做一次独立 OCR 并合并文字。
+# OCR_SPACE_API_KEY=
+# OCR_LANGUAGE=chs
+# OCR_ENGINE=2
+
+# 可选。qr（默认，扫码看图库）或 text（需先在 QQ 开放平台报备图库域名，否则会被平台拦截）。
+# GALLERY_LINK_MODE=qr

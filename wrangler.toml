@@ -1,0 +1,33 @@
+name = "xiba-rabbit-collector"
+pages_build_output_dir = "./public"
+compatibility_date = "2026-12-28"
+
+# 使用 Pages 时，这个文件是绑定的唯一来源。
+# 请把 database_id 替换成你自己的 D1 database id（wrangler d1 create xiba-rabbit-db 会打印）。
+[[d1_databases]]
+binding = "DB"
+database_name = "xiba-rabbit-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+# 默认图片存储：Workers KV（免费 1GB，不需要开通 R2/绑定支付方式）。
+# 创建命令：wrangler kv namespace create xiba-rabbit-images
+[[kv_namespaces]]
+binding = "IMAGE_KV"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+
+# 可选：如果你愿意开通 R2（免费 10GB/月），删掉上面的 [[kv_namespaces]]，
+# 换成下面这段。代码检测到 IMAGES 绑定时会优先使用 R2。
+# [[r2_buckets]]
+# binding = "IMAGES"
+# bucket_name = "xiba-rabbit-images"
+
+[ai]
+binding = "AI"
+
+[vars]
+AUTO_COLLECT = "true"
+AUTO_APPROVE = "true"
+GALLERY_LINK_MODE = "qr"
+VISION_PROVIDER = "workers-ai"
+VISION_MODEL = "@cf/qwen/qwen3.8-27b"
